@@ -1,73 +1,60 @@
 # LocalMate AI
 
-**Your local-first AI workspace for Windows. Chat, research, code, manage projects, and operate an approved browser or computer from one dashboard.**
+**A local-first AI workspace for Windows. Connect cloud or local models, work on projects, browse public websites, and operate selected computers with permission controls.**
 
-[⬇ Download Windows v1.5.1 Preview](https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.5.1-windows-preview/LocalMate-AI-v1.5.1-Windows-x64.zip) · [Release notes](https://github.com/satyamk86480-bit/localmate-ai/releases/tag/v1.5.1-windows-preview) · [Windows launch test](https://github.com/satyamk86480-bit/localmate-ai/actions/runs/52949754361)
+[⬇ Download Windows v1.6.1 preview](https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.6.1-windows-preview/LocalMate-AI-v1.6.1-Windows-x64.zip) · [Release notes](https://github.com/satyamk86480-bit/localmate-ai/releases/tag/v1.6.1-windows-preview) · [Matching editable source](https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.6.1-windows-preview/LocalMate-AI-v1.6.1-Public-Source.zip)
 
-![LocalMate dashboard showing specialist activity and chat](ui-preview.png)
+![Actual LocalMate v1.6.1 dark model setup](model-studio-dark.png)
 
-*Actual browser QA screenshot from v1.3, with a test model and harmless MCP calculation. The newer v1.5 adds separate Virtual PC and Phone Connect panels.*
+*Actual Chromium QA screenshot; the model names are test fixtures, not live API results.*
+
+## New in v1.6.1
+
+- **Model Studio:** select OpenAI, Claude or Gemini; paste your own key privately, retrieve listed chat-model candidates and pick one.
+- **Local AI downloads:** list installed Ollama models, download a supported local registry tag with streamed layer progress, and automatically enable chat once the installation is verified.
+- **Personal themes:** Dark and Light, 12 accent colors plus a custom picker. Your chosen theme and accent persist.
+- **Limited / Full Access:** the app starts Limited. One explicit Full Access session grant skips repeated confirmations for eligible routine actions; sensitive, external-submit, payment, destructive, ambiguous, VM input, arbitrary MCP and system actions still require review or are blocked. Switch back to Limited to revoke the grant.
+
+![Actual LocalMate light theme and color picker](model-studio-colors.png)
+
+*Actual Chromium UI; shows accent options and test model setup state.*
 
 ## Features
 
-| Feature | What you can do |
+| Feature | What it does |
 | --- | --- |
-| Local or API models | Select Ollama, an OpenAI-compatible local endpoint, or your own OpenAI, Claude or Gemini credentials. |
-| Browser assistant | Open and inspect websites; approve click and form-fill actions. |
-| Real PC | Supervised controls for selected Windows applications, with permission checks. |
-| Virtual PC | Isolated QEMU guest; configure 1–8 GiB RAM, 1–4 vCPUs and 8–64 GiB sparse disk. |
-| Coding tools | Manage a local coding workspace, run syntax checks and launch installed Claude Code or Codex CLI. |
-| AI specialists | Planner, builder and reviewer passes followed by the lead assistant. |
-| Memory and tasks | Local conversations, projects, notes, reusable skills, reminders and scheduled read-only tasks. |
-| AudioBridge | Optional local audio transcription, timestamps and audio metrics. |
-| Phone Connect | Owner-only Telegram text/voice notes and a private HTTPS browser room with short voice turns and optional camera frames. |
-| MCP | Trusted localhost Streamable HTTP tools with explicit approval. |
+| Local/API AI | Ollama, compatible local server, OpenAI, Claude, Gemini; installed Claude Code/Codex CLI. |
+| Browser | Dedicated browser for public web tasks, selected Windows app controls. |
+| Real / Virtual PC | Supervised real applications; isolated QEMU guest with configurable 1–8 GiB RAM, 1–4 vCPUs, 8–64 GiB sparse disk. |
+| Coding workspace | Bounded text/code files, static syntax checks, backups and interactive CLI launch. |
+| Specialist team | Planner, builder, reviewer and lead response. |
+| Memory and tasks | Local history, projects, notes, reminders, reusable skills, scheduled read-only tasks. |
+| AudioBridge | Optional local audio transcription and timing analysis. |
+| Phone Connect | Owner-only Telegram text/voice notes and private browser room with short spoken turns and optional explicit camera frames. |
+| MCP | Explicitly approved trusted localhost tools. |
 
-## Quick start — Windows 10/11 x64
+## Quick start (Windows 10/11 x64)
 
-1. [Download the one-click ZIP](https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.5.1-windows-preview/LocalMate-AI-v1.5.1-Windows-x64.zip) and extract it.
-2. Double-click **LocalMate.exe**. The app opens its dashboard at `http://127.0.0.1:8877`.
-3. Choose a model. Python and the core dependencies are bundled; model weights and Chrome/Edge are separate.
-4. For local AI, install [Ollama](https://ollama.com/download/windows), then in PowerShell run:
+1. [Download the Windows ZIP](https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.6.1-windows-preview/LocalMate-AI-v1.6.1-Windows-x64.zip).
+2. Stop existing LocalMate, extract it and double-click **LocalMate.exe**. No separate Python installation is required.
+3. The local dashboard opens at `http://127.0.0.1:8877`.
+4. Select an API provider, paste your own key into the password field and click **Connect & list models**. Select a model, then **Start chatting**. Keys stay in memory for this session; API usage may incur costs. Listing a model does not guarantee generation quota or compatibility.
+5. Or install and start [Ollama](https://ollama.com/download/windows), choose **Ollama local**, select a model in the download menu, and click **Download model**. Confirm the disk/network use once. When verified installed, chat unlocks. Existing installed models can be selected directly. Custom GGUF files can be imported into Ollama/LM Studio externally and then selected via the local model list.
+6. Use `LocalMate-Extras.bat` for optional AudioBridge/browser/phone setup. QEMU and guest OS ISO are separate; no model weights are bundled.
 
-   ```powershell
-   ollama pull qwen2.5:3b
-   ```
+Windows launcher is unsigned. Check the SHA-256 in [release notes](https://github.com/satyamk86480-bit/localmate-ai/releases/tag/v1.6.1-windows-preview). Keep the main dashboard local.
 
-   Start Ollama, select **Ollama local**, enter `qwen2.5:3b`, and click **Check**. Alternatively select your own compatible API provider. The app has no subscription; external provider and network costs may apply.
-5. Use **LocalMate-Extras.bat** for optional API setup, AudioBridge, phone setup and browser dependencies. The EXE is unsigned; compare the SHA-256 in the release notes before launching.
+## Build from source
 
-## Try your first tasks
+Download the **matching v1.6.1 public source release asset** above, extract it, install Python 3.12 and use `LocalMate/START-WINDOWS.bat`. The included `MODEL-STUDIO.md`, `README.md`, and `PHONE-SETUP.md` explain configuration. `launcher/BUILD.md` documents the Windows launcher packaging and dependency checks. The older repository ZIP is retained as a separate v1.5 source snapshot; do not mistake it for the latest build.
 
-- Ask for a study plan or project README.
-- Turn on browser tools and ask for a public webpage summary.
-- Create a project, save a note and add a reminder.
-- Try the specialist team with a small coding question.
-- Use Virtual PC only after installing QEMU and choosing an authorized guest OS ISO. Guest networking is off by default.
-- For phone conversations, configure your own Telegram bot, pair locally and create a private HTTPS route. See PHONE-SETUP.md inside the source archive. Never expose port 8877 publicly.
+## Verification and scope
 
-## Developer installation
+- 84 Python regression/unit tests, 4 Go launcher checks, actual HTTP fixture and Chromium end-to-end UI tests passed, including Dark/Light and accent persistence, Full/Limited mode, credential entry, model lists, streamed local download progress, selection and chat.
+- Provider and Ollama test responses used fixtures. Live API billing and full model-weight download not tested.
+- The [prior v1.5.1 Windows hosted-runner launch test](https://github.com/satyamk86480-bit/localmate-ai/actions/runs/52949754361) verified that earlier binary only. New v1.6.1 physical Windows controls and native launch remain unverified.
+- No unrestricted PC access, background cloud computer when PC is off, full-duplex native Telegram calls, remote PC control from phone, or guaranteed provider quotas. Phone requires private HTTPS and your own paired Telegram bot. Keep personal data and credentials local.
 
-```powershell
-git clone https://github.com/satyamk86480-bit/localmate-ai.git
-cd localmate-ai
-Expand-Archive .\localmate-ai-source.zip -DestinationPath .\source
-cd .\source\LocalMate
-.\START-WINDOWS.bat
-```
+Source releases contain project code, not user data, tokens or model weights. No new project-wide license is granted; retained third-party notices apply.
 
-The source route requires Python 3.12 and the dependencies described in the included README.md, PHONE-SETUP.md and setup scripts. The one-click ZIP above is simpler. Stop old instances before upgrading; preserve local data separately. Use your own local credentials; never publish them.
-
-## Tested and current limitations
-
-- 68 application regression tests; 4 launcher tests.
-- [Hosted Windows runner launch verification](https://github.com/satyamk86480-bit/localmate-ai/actions/runs/52949754361): verified exact released ZIP, dependency imports, localhost dashboard and clean shutdown.
-- Browser QA used synthetic mic/camera and fixture models; earlier QEMU/Alpine guest test used an actual VM.
-- Physical Windows mouse controls, live API/Telegram and real phone networking are not yet independently verified.
-- No unrestricted PC access, cloud computer while your PC is off, native Telegram calls, full-duplex video calls, or remote PC control from the phone room. QEMU, a guest OS ISO and optional local models are not bundled.
-
-[Source archive](localmate-ai-source.zip) (SHA-256: `3f0122dea438df9277d4fcf101c8b9e64b2bbe21bac1ee50b80138576420e6d0`).
-
-## Feedback
-
-Try the preview and report reproducible setup problems in [Issues](https://github.com/satyamk86480-bit/localmate-ai/issues). Include OS, version and steps; remove personal data, bot tokens and API keys before sharing logs. Project source is public; no additional license grant is asserted.
+Try the preview and [report reproducible issues](https://github.com/satyamk86480-bit/localmate-ai/issues) without sharing secrets.
