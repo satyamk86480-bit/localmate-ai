@@ -1,0 +1,51 @@
+name: Windows release smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-preview.yml']
+permissions: {}
+jobs:
+  windows-preview:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - name: Verify published ZIP and embedded runtime
+        shell: pwsh
+        env:
+          LOCALMATE_PORT: '18877'
+          LOCALMATE_PHONE_ENABLE: '0'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'localmate.zip'
+          $dest = Join-Path $env:RUNNER_TEMP 'localmate-release'
+          Invoke-WebRequest -Uri 'https://github.com/satyamk86480-bit/localmate-ai/releases/download/v1.5.1-windows-preview/LocalMate-AI-v1.5.1-Windows-x64.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'd1470c0ae7c3d651f0fb6fda0bb4993c0e07c411621a6cc6e83c846be437dc21') { throw 'Release ZIP hash mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $dest
+          $exe = Join-Path $dest 'LocalMate.exe'
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'ee363bc298d3084c2bfd2a7b61c5c87411d81b019aff387178bff4493f5351b2') { throw 'Launcher hash mismatch' }
+          & $exe --check
+          if ($LASTEXITCODE -ne 0) { throw 'Bundled Windows dependency check failed' }
+          $stdout = Join-Path $env:RUNNER_TEMP 'localmate-stdout.log'
+          $stderr = Join-Path $env:RUNNER_TEMP 'localmate-stderr.log'
+          $p = Start-Process -FilePath $exe -WorkingDirectory $dest -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+          try {
+            $base = 'http://127.0.0.1:18877'
+            $page = $null
+            for ($i=0; $i -lt 40; $i++) {
+              try { $page = Invoke-WebRequest -Uri $base -TimeoutSec 2; break } catch { Start-Sleep -Seconds 1 }
+            }
+            if (!$page -or $page.Content -notmatch '<title>LocalMate AI</title>') { throw 'Dashboard did not start from EXE' }
+            $state = Invoke-RestMethod -Uri "$base/api/state" -TimeoutSec 5
+            if ($null -eq $state.virtual -or $null -eq $state.phone -or $state.phone.enabled -ne $false) { throw 'App state check failed' }
+            if ($page.Content -notmatch 'const token="([A-Za-z0-9_-]+)"') { throw 'Dashboard local token not found' }
+            $result = Invoke-RestMethod -Uri "$base/api/shutdown" -Method Post -ContentType 'application/json' -Headers @{'X-LocalMate-Token'=$Matches[1]} -Body '{}' -TimeoutSec 10
+            if (!$result.ok) { throw 'Clean shutdown request failed' }
+            if (!$p.WaitForExit(20000)) { throw 'Launcher did not exit after shutdown' }
+            if ($p.ExitCode -ne 0) { throw 'Launcher returned an error' }
+            Write-Host 'PASS: Released Windows EXE extracted, imported dependencies, started the dashboard, returned local API state, and exited cleanly.'
+          } finally {
+            if (!$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+            Get-Content $stdout -ErrorAction SilentlyContinue
+            Get-Content $stderr -ErrorAction SilentlyContinue
+          }
