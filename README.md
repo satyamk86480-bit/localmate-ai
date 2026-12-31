@@ -52,7 +52,7 @@ Download the **matching v1.6.1 public source release asset** above, extract it, 
 
 - 84 Python regression/unit tests, 4 Go launcher checks, actual HTTP fixture and Chromium end-to-end UI tests passed, including Dark/Light and accent persistence, Full/Limited mode, credential entry, model lists, streamed local download progress, selection and chat.
 - Provider and Ollama test responses used fixtures. Live API billing and full model-weight download not tested.
-- The [prior v1.5.1 Windows hosted-runner launch test](https://github.com/satyamk86480-bit/localmate-ai/actions/runs/52949754361) verified that earlier binary only. New v1.6.1 physical Windows controls and native launch remain unverified.
+- [v1.6.1 hosted Windows smoke test passed](https://github.com/satyamk86480-bit/localmate-ai/actions/runs/52975774547): exact public release ZIP/EXE, dependency imports, actual native launch, Model Studio, access grant/revoke and idle model state, clean shutdown. Physical-PC mouse/keyboard controls and live provider credentials remain unverified.
 - No unrestricted PC access, background cloud computer when PC is off, full-duplex native Telegram calls, remote PC control from phone, or guaranteed provider quotas. Phone requires private HTTPS and your own paired Telegram bot. Keep personal data and credentials local.
 
 Source releases contain project code, not user data, tokens or model weights. No new project-wide license is granted; retained third-party notices apply.
